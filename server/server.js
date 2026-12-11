@@ -13,7 +13,8 @@ const app = express()
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'https://find-it-website-iflk.vercel.app'
+    'https://find-it-website-iflk.vercel.app',
+    'https://find-it-website-kohl.vercel.app'
   ]
 }))
 
