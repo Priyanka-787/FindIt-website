@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 
 const CLOUD_NAME = 'qokwkheg'
 const UPLOAD_PRESET = 'findit_upload'
+const API_URL = 'https://findit-website-1.onrender.com/api'
 
 function ReportItem() {
   const navigate = useNavigate()
@@ -154,7 +155,7 @@ function ReportItem() {
         image: imageUrl
       }
 
-      const response = await fetch('http://localhost:5000/api/items', {
+      const response = await fetch(`${API_URL}/items`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
