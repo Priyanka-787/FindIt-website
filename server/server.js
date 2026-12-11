@@ -5,17 +5,23 @@ import dotenv from 'dotenv'
 import connectDB from './config/db.js'
 import authRoutes from './routes/authRoutes.js'
 import itemRoutes from './routes/itemRoutes.js'
+
 dotenv.config()
 
 const app = express()
 
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: [
+    'http://localhost:5173',
+    'https://find-it-website-iflk.vercel.app'
+  ]
 }))
 
 app.use(express.json())
+
 app.use('/api/items', itemRoutes)
 app.use('/api/auth', authRoutes)
+
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
