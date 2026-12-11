@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 
+const API_URL = 'https://findit-website-1.onrender.com/api'
+
 function ItemDetails() {
   const { id } = useParams()
 
@@ -12,10 +14,10 @@ function ItemDetails() {
   useEffect(() => {
     const fetchItemDetails = async () => {
       try {
-        const response = await fetch(
-          `http://localhost:5000/api/items/${id}`
-        )
+        setLoading(true)
+        setError('')
 
+        const response = await fetch(`${API_URL}/items/${id}`)
         const data = await response.json()
 
         if (!response.ok) {
@@ -33,63 +35,165 @@ function ItemDetails() {
     fetchItemDetails()
   }, [id])
 
-  if (loading) return <h2>Loading item details...</h2>
+  if (loading) {
+    return (
+      <div className="items-container">
+        <div className="item-card">
+          <h2>Loading item details...</h2>
+        </div>
+      </div>
+    )
+  }
 
-  if (error) return <p>{error}</p>
+  if (error) {
+    return (
+      <div className="items-container">
+        <div className="item-card">
+          <h2>Unable to load item</h2>
+          <p>{error}</p>
+          <Link to="/items">Back to All Items</Link>
+        </div>
+      </div>
+    )
+  }
 
-  if (!item) return <p>Item not found.</p>
+  if (!item) {
+    return (
+      <div className="items-container">
+        <div className="item-card">
+          <h2>Item not found.</h2>
+          <Link to="/items">Back to All Items</Link>
+        </div>
+      </div>
+    )
+  }
 
   const reporterEmail = item.reportedBy?.email
 
   return (
-    <div className="items-container">
-      <div className="item-card">
+    <div className="premium-item-details-page">
 
-        {item.image ? (
-          <img
-            className="item-image"
-            src={item.image}
-            alt={item.title}
-          />
-        ) : (
-          <div className="no-image">
-            No photo uploaded
+      <div className="item-details-top">
+        <Link to="/items" className="item-back-link">
+          ← Back to All Items
+        </Link>
+
+        <span className="item-details-eyebrow">
+          FINDIT COMMUNITY
+        </span>
+      </div>
+
+      <div className="premium-item-details-card">
+
+        <div className="item-details-image-section">
+          {item.image ? (
+            <img
+              className="premium-item-image"
+              src={item.image}
+              alt={item.title}
+            />
+          ) : (
+            <div className="premium-no-image">
+              <span>⌕</span>
+              <p>No photo uploaded</p>
+            </div>
+          )}
+
+          <span className={`premium-item-type ${(item.type || 'Lost').toLowerCase()}`}>
+            {item.type}
+          </span>
+        </div>
+
+        <div className="premium-item-info">
+
+          <span className="item-details-category">
+            {item.category}
+          </span>
+
+          <h1>{item.title}</h1>
+
+          <p className="premium-item-description">
+            {item.description}
+          </p>
+
+          <div className="premium-item-status-row">
+            <span className="item-status-label">CURRENT STATUS</span>
+            <strong className={`premium-item-status ${(item.status || 'Available').toLowerCase()}`}>
+              {item.status || 'Available'}
+            </strong>
           </div>
-        )}
 
-        <h1>{item.title}</h1>
+          <div className="premium-item-detail-list">
 
-        <p>{item.description}</p>
-        <p>Category: {item.category}</p>
-        <p>Type: {item.type}</p>
-        <p>Location: {item.location}</p>
-        <p>Date: {new Date(item.date).toLocaleDateString()}</p>
-        <p>Status: {item.status}</p>
+            <div className="premium-item-detail">
+              <span>⌖</span>
+              <div>
+                <small>LOCATION</small>
+                <strong>{item.location}</strong>
+              </div>
+            </div>
 
-        <hr />
+            <div className="premium-item-detail">
+              <span>▦</span>
+              <div>
+                <small>DATE REPORTED</small>
+                <strong>
+                  {item.date
+                    ? new Date(item.date).toLocaleDateString()
+                    : 'Not available'}
+                </strong>
+              </div>
+            </div>
 
-        <h3>Reporter Information</h3>
+            <div className="premium-item-detail">
+              <span>⌑</span>
+              <div>
+                <small>REPORT TYPE</small>
+                <strong>{item.type}</strong>
+              </div>
+            </div>
 
-        <p>Name: {item.reportedBy?.name || 'Not available'}</p>
-        <p>Email: {reporterEmail || 'Email not available'}</p>
+          </div>
 
-        {reporterEmail ? (
-          <a
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(reporterEmail)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <button type="button">Contact Reporter</button>
-          </a>
-        ) : (
-          <p>Reporter email is not available.</p>
-        )}
+          <div className="premium-reporter-section">
+            <span className="reporter-section-label">
+              CONTACT INFORMATION
+            </span>
 
-        <br />
-        <br />
+            <h3>Reporter Information</h3>
 
-        <Link to="/items">Back to All Items</Link>
+            <div className="premium-reporter-info">
+              <div className="reporter-avatar">
+                {(item.reportedBy?.name || 'U').charAt(0).toUpperCase()}
+              </div>
 
+              <div>
+                <strong>
+                  {item.reportedBy?.name || 'Not available'}
+                </strong>
+                <p>{reporterEmail || 'Email not available'}</p>
+              </div>
+            </div>
+
+            {reporterEmail ? (
+              <a
+                className="premium-contact-btn"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(reporterEmail)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Contact Reporter →
+              </a>
+            ) : (
+              <p>Reporter email is not available.</p>
+            )}
+          </div>
+
+          <Link to="/items" className="premium-back-items-btn">
+            ← Explore More Items
+          </Link>
+
+        </div>
       </div>
     </div>
   )
