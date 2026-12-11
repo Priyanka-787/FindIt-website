@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
+const API_URL = 'https://findit-website-1.onrender.com/api'
+
 function MyReports() {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -21,14 +23,11 @@ function MyReports() {
         return
       }
 
-      const response = await fetch(
-        'http://localhost:5000/api/items/my',
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+      const response = await fetch(`${API_URL}/items/my`, {
+        headers: {
+          Authorization: `Bearer ${token}`
         }
-      )
+      })
 
       const data = await response.json()
 
@@ -36,7 +35,7 @@ function MyReports() {
         throw new Error(data.message || 'Failed to fetch reports')
       }
 
-      setItems(data.items)
+      setItems(data.items || [])
     } catch (err) {
       setError(err.message)
     } finally {
@@ -59,15 +58,12 @@ function MyReports() {
       setDeletingId(id)
       const token = localStorage.getItem('token')
 
-      const response = await fetch(
-        `http://localhost:5000/api/items/${id}`,
-        {
-          method: 'DELETE',
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+      const response = await fetch(`${API_URL}/items/${id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`
         }
-      )
+      })
 
       const data = await response.json()
 
@@ -92,17 +88,14 @@ function MyReports() {
       setUpdatingId(id)
       const token = localStorage.getItem('token')
 
-      const response = await fetch(
-        `http://localhost:5000/api/items/${id}/status`,
-        {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
-          },
-          body: JSON.stringify({ status })
-        }
-      )
+      const response = await fetch(`${API_URL}/items/${id}/status`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ status })
+      })
 
       const data = await response.json()
 
@@ -127,7 +120,7 @@ function MyReports() {
   }
 
   const getStatusClass = (status) => {
-    return status.toLowerCase()
+    return (status || 'Available').toLowerCase()
   }
 
   return (
@@ -226,7 +219,7 @@ function MyReports() {
                       </div>
                     )}
 
-                    <span className={`myreport-type-badge ${item.type.toLowerCase()}`}>
+                    <span className={`myreport-type-badge ${(item.type || 'Lost').toLowerCase()}`}>
                       {item.type}
                     </span>
                   </div>
@@ -252,7 +245,7 @@ function MyReports() {
                       <div>
                         <span>CURRENT STATUS</span>
                         <strong className={`myreport-status ${getStatusClass(item.status)}`}>
-                          {item.status}
+                          {item.status || 'Available'}
                         </strong>
                       </div>
                     </div>
@@ -264,7 +257,7 @@ function MyReports() {
 
                       <select
                         id={`status-${item._id}`}
-                        value={item.status}
+                        value={item.status || 'Available'}
                         disabled={updatingId === item._id || deletingId === item._id}
                         onChange={(e) =>
                           handleStatusChange(item._id, e.target.value)
