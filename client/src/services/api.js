@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = 'https://findit-website-1.onrender.com/api'
 
 export const registerAPI = async (userData) => {
   const response = await fetch(`${API_URL}/auth/register`, {
@@ -36,8 +36,6 @@ export const loginAPI = async (userData) => {
 
   return data
 }
-
-
 
 export const getAllItemsAPI = async (filters = {}) => {
   const query = new URLSearchParams()
