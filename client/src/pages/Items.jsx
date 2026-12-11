@@ -35,10 +35,10 @@ function Items() {
           page
         })
 
-        setItems(data.items)
-        setTotalPages(data.totalPages)
+        setItems(data.items || [])
+        setTotalPages(data.totalPages || 1)
       } catch (err) {
-        setError(err.message)
+        setError(err.message || 'Failed to load items')
       } finally {
         setLoading(false)
       }
@@ -191,6 +191,9 @@ function Items() {
           <div className="items-error">
             <h3>Something went wrong</h3>
             <p>{error}</p>
+            <button onClick={() => setPage((previous) => previous)}>
+              Try Again
+            </button>
           </div>
         )}
 
@@ -222,7 +225,7 @@ function Items() {
                       </div>
                     )}
 
-                    <span className={`premium-item-badge ${item.type.toLowerCase()}`}>
+                    <span className={`premium-item-badge ${(item.type || 'Lost').toLowerCase()}`}>
                       {item.type}
                     </span>
                   </div>
@@ -248,7 +251,7 @@ function Items() {
                       <div>
                         <span>STATUS</span>
                         <strong className="item-status">
-                          {item.status}
+                          {item.status || 'Available'}
                         </strong>
                       </div>
                     </div>
@@ -280,7 +283,7 @@ function Items() {
         {!loading && !error && totalPages > 1 && (
           <div className="premium-pagination">
             <button
-              onClick={() => setPage(page - 1)}
+              onClick={() => setPage((previous) => previous - 1)}
               disabled={page === 1}
             >
               ← Previous
@@ -291,7 +294,7 @@ function Items() {
             </span>
 
             <button
-              onClick={() => setPage(page + 1)}
+              onClick={() => setPage((previous) => previous + 1)}
               disabled={page === totalPages}
             >
               Next →
