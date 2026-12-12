@@ -2,6 +2,7 @@
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
+import mongoose from 'mongoose'
 import connectDB from './config/db.js'
 import authRoutes from './routes/authRoutes.js'
 import itemRoutes from './routes/itemRoutes.js'
@@ -34,7 +35,7 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'FindIt server is running',
-    database: 'Connected'
+    database: mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected'
   })
 })
 

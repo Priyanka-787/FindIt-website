@@ -13,6 +13,7 @@ function Items() {
   const [category, setCategory] = useState('')
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -45,7 +46,7 @@ function Items() {
     }
 
     fetchItems()
-  }, [type, debouncedSearch, category, page])
+  }, [type, debouncedSearch, category, page, retryCount])
 
   const clearFilters = () => {
     setSearch('')
@@ -191,7 +192,7 @@ function Items() {
           <div className="items-error">
             <h3>Something went wrong</h3>
             <p>{error}</p>
-            <button onClick={() => setPage((previous) => previous)}>
+            <button onClick={() => setRetryCount((previous) => previous + 1)}>
               Try Again
             </button>
           </div>

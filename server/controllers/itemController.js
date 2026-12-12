@@ -1,5 +1,6 @@
 
 import Item from '../models/Item.js'
+import mongoose from 'mongoose'
 
 export const createItem = async (req, res) => {
   try {
@@ -142,7 +143,7 @@ export const getAllItems = async (req, res) => {
 
     if (search) {
       filter.title = {
-        $regex: search,
+        $regex: search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
         $options: 'i'
       }
     }
@@ -195,6 +196,13 @@ export const getMyItems = async (req, res) => {
 
 export const deleteMyItem = async (req, res) => {
   try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid item ID'
+      })
+    }
+
     const item = await Item.findOneAndDelete({
       _id: req.params.id,
       reportedBy: req.user.id
@@ -221,6 +229,13 @@ export const deleteMyItem = async (req, res) => {
 
 export const updateItemStatus = async (req, res) => {
   try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid item ID'
+      })
+    }
+
     const { status } = req.body
 
     const allowedStatuses = ['Available', 'Claimed', 'Returned']
@@ -263,6 +278,13 @@ export const updateItemStatus = async (req, res) => {
 
 export const getItemById = async (req, res) => {
   try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid item ID'
+      })
+    }
+
     const item = await Item.findById(req.params.id)
       .populate('reportedBy', 'name email')
 
