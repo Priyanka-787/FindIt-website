@@ -178,3 +178,25 @@ Developed as part of the Frigga Cloud Software Developer Intern MERN Stack Asses
 ## Conclusion
 
 FindIt demonstrates practical full-stack development through authentication, REST API integration, database management, cloud image storage, and application deployment.
+
+## Application Screenshots
+
+![Screenshot 1](./screenshots/Screenshot%202026-12-12%20145255.png)
+
+![Screenshot 2](./screenshots/Screenshot%202026-12-12%20145335.png)
+
+![Screenshot 3](./screenshots/Screenshot%202026-12-12%20145445.png)
+
+![Screenshot 4](./screenshots/Screenshot%202026-12-12%20145510.png)
+
+![Screenshot 5](./screenshots/Screenshot%202026-12-12%20145546.png)
+
+![Screenshot 6](./screenshots/Screenshot%202026-12-12%20145601.png)
+
+![Screenshot 7](./screenshots/Screenshot%202026-12-12%20145607.png)
+
+![Screenshot 8](./screenshots/Screenshot%202026-12-12%20145616.png)
+
+![Screenshot 9](./screenshots/Screenshot%202026-12-12%20145753.png)
+
+![Screenshot 10](./screenshots/Screenshot%202026-12-12%20145830.png)
