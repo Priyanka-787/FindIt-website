@@ -200,3 +200,96 @@ FindIt demonstrates practical full-stack development through authentication, RES
 ![Screenshot 9](./screenshots/Screenshot%202026-12-12%20145753.png)
 
 ![Screenshot 10](./screenshots/Screenshot%202026-12-12%20145830.png)
+
+
+## AI Development Experience – Code0
+
+The Code0 VS Code extension was used during the development, debugging, code review, and testing of FindIt.
+
+### Activity 1: Application Architecture and Code Review
+
+**Task:** Analyze the MERN application architecture and identify potential bugs and security concerns.
+
+**How Code0 Helped:**
+- Reviewed frontend components, backend controllers, REST APIs, and MongoDB models.
+- Analyzed JWT authentication and Cloudinary image uploads.
+- Identified functional bugs, security concerns, and code quality improvements.
+
+**Independent Verification:** Reviewed the reported findings and selected four specific bugs for improvement.
+
+**Outcome:** Identified actionable improvements without modifying existing source files.
+
+### Activity 2: Bug Fixing and Code Improvements
+
+**Task:** Resolve four functional issues identified during the code review.
+
+**How Code0 Helped:**
+- Fixed the ineffective Try Again button.
+- Added MongoDB ObjectId validation.
+- Updated the health endpoint to report the actual database connection state.
+- Escaped search input before using MongoDB regular expressions.
+
+**Modified Files:**
+- `client/src/pages/Items.jsx`
+- `server/controllers/itemController.js`
+- `server/server.js`
+
+**Independent Verification:**
+- Executed the React production build successfully.
+- Verified backend syntax using Node.js.
+- Confirmed that MongoDB connected successfully and the local server started.
+
+**Outcome:** Implemented targeted improvements while preserving the existing UI and application architecture.
+
+### Activity 3: API Testing and Validation
+
+**Task:** Review application functionality, API responses, authentication, and report ownership.
+
+**How Code0 Helped:**
+- Executed read-only API checks and authentication validation requests.
+- Reviewed registration, login, item creation, status updates, and deletion logic.
+- Verified ownership restrictions through source code review.
+- Identified differences between the deployed API and updated local source code.
+- Executed frontend lint checks.
+
+**Independent Verification:** Confirmed the production build, backend syntax checks, and local database connectivity.
+
+**Outcome:** Identified remaining deployment verification requirements and documented testing limitations.
+
+## Testing and Validation
+
+| Test Case | Result |
+|---|---|
+| React production build | Passed |
+| Backend syntax validation | Passed |
+| MongoDB connection | Passed |
+| Local backend startup | Passed |
+| API health endpoint | Passed |
+| Registration with missing fields | Passed |
+| Login with invalid credentials | Passed |
+| Protected routes without JWT | Passed |
+| Valid but nonexistent item ID | Passed |
+| Frontend lint | Passed with four warnings |
+| Malformed item ID | Fixed locally; deployment retest required |
+| Regex-sensitive search | Fixed locally; deployment retest required |
+| Report ownership protection | Verified through code review |
+
+Successful authenticated workflows and Cloudinary uploads were not executed during the Code0 testing session because an isolated test database was unavailable.
+
+## Known Limitations
+
+- The Render free-tier backend may experience cold-start delays.
+- JWT tokens are currently stored in browser localStorage.
+- Cloudinary images are not automatically deleted when reports are removed.
+- Reporter email addresses are available for contact purposes.
+- Application-level authentication rate limiting is not currently implemented.
+- Four non-blocking frontend lint warnings remain.
+- Automated unit and integration test suites are not currently implemented.
+
+## Future Enhancements
+
+- Email verification and password recovery.
+- Automated unit and integration testing.
+- Improved authentication and rate limiting.
+- Secure image upload and asset lifecycle management.
+- Intelligent matching of lost and found items.
